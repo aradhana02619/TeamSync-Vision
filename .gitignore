@@ -1,0 +1,27 @@
+# Dependencies (never commit downloaded packages)
+node_modules/
+package-lock.json.bak
+
+# Environment variables & secrets (CRITICAL: keeps passwords & API keys private)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs (generated automatically during build steps)
+dist/
+build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
