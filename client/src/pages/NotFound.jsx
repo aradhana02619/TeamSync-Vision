@@ -8,7 +8,7 @@ export default function NotFound() {
         <span style={{ fontSize: '3rem', marginBottom: '16px' }}>🔍</span>
         <h2>404 - Page Not Found</h2>
         <p style={{ marginBottom: '20px' }}>
-          The page you requested does not exist in the TeamPulse workspace.
+          The page you requested does not exist in the TeamSync Vision workspace.
         </p>
         <Link 
           to="/" 

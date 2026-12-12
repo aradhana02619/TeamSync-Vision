@@ -12,7 +12,7 @@ export default function Navbar({ pageTitle = "Dashboard" }) {
           title="Click to interact with the AI Assistant"
         >
           <span>✨</span>
-          <span>AI Assistant</span>
+          <span>TeamSync AI (Preview)</span>
         </button>
       </div>
     </header>

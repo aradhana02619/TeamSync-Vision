@@ -402,7 +402,8 @@ body {
 .badge-medium { background-color: var(--warning-bg); color: var(--warning); }
 .badge-high { background-color: var(--danger-bg); color: var(--danger); }
 
-.badge-todo { background-color: #f1f5f9; color: #475569; }
+
+.badge-todo { background-color: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
 .badge-in-progress { background-color: #e0e7ff; color: #4338ca; }
 .badge-completed { background-color: var(--success-bg); color: var(--success); }
 .badge-blocked { background-color: #fee2e2; color: #b91c1c; }

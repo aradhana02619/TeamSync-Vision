@@ -6,8 +6,8 @@ export default function Sidebar() {
     <aside className="sidebar">
       {/* Brand Header */}
       <div className="sidebar-header">
-        <div className="brand-icon">TP</div>
-        <span className="brand-title">TeamPulse</span>
+        <div className="brand-icon">TS</div>
+        <span className="brand-title">TeamSync Vision</span>
         <span className="brand-badge">v1.0</span>
       </div>
 

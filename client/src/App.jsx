@@ -20,7 +20,7 @@ function Layout() {
       case '/tasks':
         return 'Tasks & Dependencies';
       default:
-        return 'TeamPulse';
+        return 'TeamSync Vision';
     }
   };
 

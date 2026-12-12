@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import MetricCard from '../components/dashboard/MetricCard';
 import BlockerAlert from '../components/dashboard/BlockerAlert';
 import RecentTasks from '../components/dashboard/RecentTasks';
@@ -7,83 +7,59 @@ import ProjectProgress from '../components/dashboard/ProjectProgress';
 export default function Dashboard() {
   // In Phase 6 & 7, this state will be fetched directly from our Node/Express/MySQL API!
   // For Phase 2, we establish real initial data structures to preview the UI layout.
-  const [metrics] = useState({
-    totalProjects: 3,
-    totalTasks: 14,
-    completedTasks: 6,
-    pendingTasks: 6,
-    overdueTasks: 2,
+    const [metrics, setMetrics] = useState({
+    totalProjects: 0,
+    totalTasks: 0,
+    completedTasks: 0,
+    pendingTasks: 0,
+    overdueTasks: 0,
+    teamMembers: 0,
   });
 
-  const [blockedCount] = useState(2);
+  const [projects, setProjects] = useState([]);
+    const [recentTasks, setRecentTasks] = useState([]);
 
-  const [projects] = useState([
-    { id: 1, name: 'TeamPulse Core Engine', progress: 65 },
-    { id: 2, name: 'AI Assistant Integration', progress: 25 },
-    { id: 3, name: 'Mobile Responsive Portal', progress: 85 },
-  ]);
+    useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        // 1. Fetch recent tasks
+        const tasksRes = await fetch('http://localhost:5001/api/tasks');
+        const tasksResult = await tasksRes.json();
+        if (tasksResult.success) {
+          setRecentTasks(tasksResult.data);
+        }
 
-  const [recentTasks] = useState([
-    {
-      id: 101,
-      title: 'Database Schema & Constraints',
-      projectName: 'TeamPulse Core Engine',
-      assignee: 'Alex D.',
-      priority: 'High',
-      status: 'Completed',
-      dueDate: '2026-11-15',
-      isBlocked: false,
-      isOverdue: false,
-    },
-    {
-      id: 102,
-      title: 'JWT Authentication API',
-      projectName: 'TeamPulse Core Engine',
-      assignee: 'Sam K.',
-      priority: 'High',
-      status: 'In Progress',
-      dueDate: '2026-11-18',
-      isBlocked: false,
-      isOverdue: false,
-    },
-    {
-      id: 103,
-      title: 'Task Dependency Validation Middleware',
-      projectName: 'TeamPulse Core Engine',
-      assignee: 'Alex D.',
-      priority: 'High',
-      status: 'To Do',
-      dueDate: '2026-11-16',
-      isBlocked: true, // Waiting on task 102
-      isOverdue: true,
-    },
-    {
-      id: 104,
-      title: 'AI Summary Prompt Engineering',
-      projectName: 'AI Assistant Integration',
-      assignee: 'Priya M.',
-      priority: 'Medium',
-      status: 'In Progress',
-      dueDate: '2026-11-20',
-      isBlocked: false,
-      isOverdue: false,
-    },
-  ]);
+        // 2. Fetch real metrics and project progress
+        const statsRes = await fetch('http://localhost:5001/api/dashboard');
+        const statsResult = await statsRes.json();
+        if (statsResult.success) {
+          setMetrics(statsResult.data.metrics);
+          setProjects(statsResult.data.projects);
+        }
+      } catch (error) {
+        console.error('Error fetching dashboard data:', error);
+      }
+    };
 
+    fetchDashboardData();
+  }, []);
+const completionRate =
+  metrics.totalTasks > 0
+    ? Math.round((metrics.completedTasks / metrics.totalTasks) * 100)
+    : 0;
   return (
     <div className="page-content">
       {/* 1. Blocker & Overdue Alert Banner */}
-      <BlockerAlert 
-        count={blockedCount} 
-        message="2 critical tasks are currently overdue or blocked by unfinished prerequisites. Check task dependencies below." 
-      />
-
+        <BlockerAlert 
+     count={metrics.overdueTasks} 
+     message={`${metrics.overdueTasks} task(s) are currently overdue. Review deadlines and priorities below.`} 
+   /> 
       {/* 2. Top Metric Cards Grid */}
       <div className="metrics-grid">
         <MetricCard 
           title="Total Projects" 
           value={metrics.totalProjects} 
-          subtitle="3 active workspaces"
+          subtitle={`${metrics.totalProjects} active workspaces`}
           icon="📁" 
           iconBg="#eef2ff" 
           iconColor="#4f46e5" 
@@ -99,7 +75,7 @@ export default function Dashboard() {
         <MetricCard 
           title="Completed" 
           value={metrics.completedTasks} 
-          subtitle="43% completion rate"
+          subtitle={`${completionRate}% completion rate`}
           icon="✅" 
           iconBg="#ecfdf5" 
           iconColor="#10b981" 
@@ -120,6 +96,14 @@ export default function Dashboard() {
           iconBg="#fef2f2" 
           iconColor="#ef4444" 
         />
+        <MetricCard 
+        title="Active Members" 
+        value={metrics.teamMembers} 
+        subtitle="Collaborators"
+        icon="👥" 
+        iconBg="#f3e8ff" 
+        iconColor="#9333ea" 
+     />
       </div>
 
       {/* 3. Main Dashboard Content Grid */}

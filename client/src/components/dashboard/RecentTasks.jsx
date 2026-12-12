@@ -8,16 +8,33 @@ export default function RecentTasks({ tasks = [] }) {
       default: return 'badge badge-low';
     }
   };
-
   const getStatusBadgeClass = (status, isBlocked) => {
     if (isBlocked) return 'badge badge-blocked';
     switch (status?.toLowerCase()) {
       case 'completed': return 'badge badge-completed';
+      case 'in_progress':
       case 'in progress': return 'badge badge-in-progress';
       default: return 'badge badge-todo';
     }
   };
+  const formatStatus = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'completed': return 'Completed';
+      case 'in_progress': return 'In Progress';
+      case 'todo': return 'To Do';
+      default: return status;
+    }
+  };
 
+  const formatDate = (dateString) => {
+    if (!dateString) return 'No due date';
+    return new Date(dateString).toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  };
+   
   return (
     <div className="card">
       <div className="card-header">
@@ -66,11 +83,11 @@ export default function RecentTasks({ tasks = [] }) {
                   </td>
                   <td>
                     <span className={getStatusBadgeClass(task.status, task.isBlocked)}>
-                      {task.isBlocked ? 'Blocked' : task.status}
+                      {task.isBlocked ? 'Blocked' : formatStatus(task.status)}
                     </span>
                   </td>
                   <td style={{ color: task.isOverdue ? 'var(--danger)' : 'var(--text-secondary)', fontWeight: task.isOverdue ? 600 : 400 }}>
-                    {task.dueDate} {task.isOverdue && '(Overdue)'}
+                    {formatDate(task.dueDate)} {task.isOverdue && '(Overdue)'}
                   </td>
                 </tr>
               ))
